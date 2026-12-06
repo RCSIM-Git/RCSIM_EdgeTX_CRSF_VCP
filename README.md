@@ -1,3 +1,10 @@
+# 🎮 EdgeTX — CRSF Trainer over USB-VCP + Full-Duplex Telemetry Mirror
+> Language: **English** | [Polski](README_PL.md)
+
+> [!CAUTION]
+> ### ⚠️ EXPERIMENTAL & COMMUNITY BUILDS — USE AT YOUR OWN RISK
+> **Important Disclaimer:**
+> - These custom firmware builds are based on the development branch of EdgeTX PR **#7630** (`feat/crsf-trainer-over-usb-vcp`, commit `e5784ee5`) enhanced with a custom full-duplex telemetry mirror patch (`telemetrySetMirrorCb`).
 > - **The newly added builds (Boxer, TX16S, TX12, TX12 MKII, Zorro) HAVE NOT been flight/field tested.** They compile cleanly with size-optimized profiles, but **require careful bench testing before any actual vehicle operation!**
 > - Always perform a complete backup of your SD card and existing radio firmware prior to flashing. Remove propellers or disconnect motor power on RC cars during initial testing!
 > - **MT12 build status is under investigation:** a user reported that the radio stopped responding to the Power button after flashing the MT12 binary in this repository. Do not treat this build as verified or flash it until recovery and hardware testing are completed.
@@ -106,3 +113,35 @@ To verify both control input and return telemetry before launching RCSIM-GCS:
    [TX] Pętla 100 Hz uruchomiona.
    [TX] Wysłano 100 ramek sterujących (100 Hz)...
       <-- TELEMETRIA: [LINK STATS] RSSI: -46 dBm | LQ: 100% | SNR: 11 dB | RF Mode: 4
+      <-- TELEMETRIA: [BATTERY] 8.24V | 1.35A | 412 mAh | 82%
+      <-- TELEMETRIA: [GPS] 52.2297°N, 21.0122°E | Speed: 18.4 km/h | Sats: 14
+   ```
+5. On the radio's **Channel Monitor** screen, observe channels 1–4 smoothly sweeping based on test frames generated from the PC!
+
+---
+
+## 🏎️ Step 4: Integration with RCSIM-GCS
+
+1. Launch **RCSIM-GCS** on your PC.
+2. Go to the **Cockpit / Connection** panel:
+   - Select your radio's Virtual COM Port (e.g., `COM5` - STMicroelectronics Virtual COM Port).
+   - Baudrate: `115200 bps`.
+   - Protocol: `CRSF Direct (USB-VCP)`.
+3. Map your sim-racing steering wheel, pedals (throttle/brake), and handbrake to the desired channels in the **Input Configuration** tab.
+4. Armed driving with real-time FFB telemetry feedback is now active!
+
+---
+
+## 📜 Technical Details, Source Code & License
+
+- **EdgeTX Version:** Based on EdgeTX 2.10 development tree, PR **#7630** (`feat/crsf-trainer-over-usb-vcp`, commit `e5784ee5`).
+- **Telemetry Patch:** Integrates `telemetrySetMirrorCb` hook routing incoming CRSF telemetry directly to the USB-VCP TX endpoint buffer.
+- **Modifications Patch:** The changes applied on top of the upstream EdgeTX codebase are documented in [`edgetx_crsf_vcp_full_duplex.patch`](./edgetx_crsf_vcp_full_duplex.patch). This patch documents the modifications but is not the complete corresponding source for the distributed binaries on its own.
+- **Upstream Source Code:** EdgeTX upstream repository is hosted at [EdgeTX/edgetx](https://github.com/EdgeTX/edgetx).
+- **Complete Corresponding Source:** The full source tree used to build all seven binaries listed above — including all EdgeTX modules, the applied modifications, submodules, and build scripts — is published at [**RCSIM-Git/edgetx-crsf-vcp-fullduplex @ `4fc6a0c`**](https://github.com/RCSIM-Git/edgetx-crsf-vcp-fullduplex/tree/4fc6a0c5c9460d0e41449eefb19dcc1ecfab1365). All seven `.bin` files were built from this single source state. See [`BUILD_INSTRUCTIONS.md`](https://github.com/RCSIM-Git/edgetx-crsf-vcp-fullduplex/blob/4fc6a0c5c9460d0e41449eefb19dcc1ecfab1365/BUILD_INSTRUCTIONS.md) for the exact CMake commands for each radio target.
+- **License:** These are unofficial modified builds of [EdgeTX](https://github.com/EdgeTX/edgetx), distributed under the [GNU General Public License v2.0 (GPL-2.0)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). **These builds are not official EdgeTX releases.** Distributed without warranty of any kind.
+
+
+## Binary provenance and license
+
+The seven radio `.bin` files were built from the complete corresponding EdgeTX source at commit [`4fc6a0c`](https://github.com/RCSIM-Git/edgetx-crsf-vcp-fullduplex/tree/4fc6a0c5c9460d0e41449eefb19dcc1ecfab1365), based on EdgeTX 2.10 development commit `e5784ee5`. See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md). SHA-256 values are in [SHA256SUMS](SHA256SUMS). EdgeTX and these modified binaries are GPL-2.0; see [LICENSE](LICENSE). These are unofficial builds.
