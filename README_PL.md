@@ -8,6 +8,7 @@
 > - **Oprogramowanie dla nowo dodanych modeli (Boxer, TX16S, TX12, TX12 MKII, Zorro) NIE BYŁO testowane na fizycznym sprzęcie ani w warunkach polowych.**
 > - Przed użyciem z modelem koniecznie przetestuj działanie na biurku (bench test), obserwując zachowanie kanałów w Channel Monitor.
 > - Zawsze wykonaj kopię zapasową karty MicroSD oraz obecnego firmware radia przed wgraniem nowego wsadu! Zdejmij śmigła z drona lub odłącz zasilanie silnika w aucie RC.
+> - **Status wersji MT12 jest w trakcie weryfikacji:** użytkownik zgłosił, że po wgraniu pliku MT12 z tego repozytorium radio przestało reagować na przycisk Power. Nie traktuj tej kompilacji jako sprawdzonej i nie wgrywaj jej do czasu odzyskania radia oraz testów sprzętowych.
 
 ---
 
@@ -30,13 +31,15 @@ Oprogramowanie zamienia aparaturę RadioMaster w **dwukierunkowy transceiver CRS
 
 | Plik | Model Aparatury | Status Testów | Uwagi |
 |---|---|---|---|
-| [`EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin) | **RadioMaster MT12** | Przetestowane (OK) | Aparatura pistoletowa / kołowa |
+| [`EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin) | **RadioMaster MT12** | ⚠️ W trakcie weryfikacji — zgłoszono brak reakcji na Power po flashowaniu | Nie wgrywać do czasu odzyskania i testów sprzętowych |
 | [`EdgeTX_v2.10_Pocket_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_Pocket_CRSF_VCP_FullDuplex.bin) | **RadioMaster Pocket** | Przetestowane (OK) | Zoptymalizowane pod 512KB Flash |
 | [`EdgeTX_v2.10_Boxer_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_Boxer_CRSF_VCP_FullDuplex.bin) | **RadioMaster Boxer** | ⚠️ Eksperymentalne (Nietestowane) | Pełny Flash (F407xG) |
 | [`EdgeTX_v2.10_TX16S_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_TX16S_CRSF_VCP_FullDuplex.bin) | **RadioMaster TX16S / TX16S MKII** | ⚠️ Eksperymentalne (Nietestowane) | Ekran kolorowy (2MB Flash) |
 | [`EdgeTX_v2.10_TX12MK2_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_TX12MK2_CRSF_VCP_FullDuplex.bin) | **RadioMaster TX12 MKII** | ⚠️ Eksperymentalne (Nietestowane) | Zoptymalizowane pod 512KB Flash |
 | [`EdgeTX_v2.10_TX12_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_TX12_CRSF_VCP_FullDuplex.bin) | **RadioMaster TX12 (V1)** | ⚠️ Eksperymentalne (Nietestowane) | Zoptymalizowane pod 512KB Flash |
 | [`EdgeTX_v2.10_Zorro_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_Zorro_CRSF_VCP_FullDuplex.bin) | **RadioMaster Zorro** | ⚠️ Eksperymentalne (Nietestowane) | Zoptymalizowane pod 512KB Flash |
+
+**Integralność binarki MT12:** 541 408 bajtów; SHA-256 `7965ed897f933155779f7b0c7102239868076e05ca0e65b5e51da39e4c0f4964`. Użytkownik zgłosił brak reakcji radia na Power po wgraniu tego pliku przez **Write Firmware**. Zgłoszenie nie dowodzi, że przyczyną jest binarka, ale tej kompilacji nie uznajemy już za zweryfikowaną. Nie używaj jej, dopóki radio nie zostanie odzyskane, a plik niezależnie przetestowany na tej samej rewizji sprzętowej MT12.
 
 ### Dodatkowe Narzędzia
 - [`crsf_vcp_duplex_test.py`](./crsf_vcp_duplex_test.py) — Skrypt testowy weryfikacji dwukierunkowej (nadawanie 100 Hz + dekodowanie telemetrii).
