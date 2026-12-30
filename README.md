@@ -7,7 +7,7 @@
 > - These custom firmware builds are based on the development branch of EdgeTX PR **#7630** (`feat/crsf-trainer-over-usb-vcp`, commit `e5784ee5`) enhanced with a custom full-duplex telemetry mirror patch (`telemetrySetMirrorCb`).
 > - **The newly added builds (Boxer, TX16S, TX12, TX12 MKII, Zorro) HAVE NOT been flight/field tested.** They compile cleanly with size-optimized profiles, but **require careful bench testing before any actual vehicle operation!**
 > - Always perform a complete backup of your SD card and existing radio firmware prior to flashing. Remove propellers or disconnect motor power on RC cars during initial testing!
-> - **MT12 build status is under investigation:** a user reported that the radio stopped responding to the Power button after flashing the MT12 binary in this repository. Do not treat this build as verified or flash it until recovery and hardware testing are completed.
+> - **MT12 validation update:** the earlier report that the radio did not respond to the Power button was traced to user error. The same MT12 binary has since been validated and confirmed to power on and operate correctly. The earlier warning has been withdrawn. Keep the backup and recovery steps below before any future firmware update.
 
 ---
 
@@ -30,7 +30,7 @@ This custom EdgeTX firmware turns your RadioMaster transmitter into a **bidirect
 
 | File | Supported Radio | Status | Notes |
 |---|---|---|---|
-| [`EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin) | **RadioMaster MT12** | ⚠️ Under investigation — reported no power-on after flashing | Do not flash pending recovery and hardware validation |
+| [`EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_MT12_CRSF_VCP_FullDuplex.bin) | **RadioMaster MT12** | ✅ Bench verified — powers on and operates correctly | Earlier no-power report traced to user error; warning withdrawn |
 | [`EdgeTX_v2.10_Pocket_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_Pocket_CRSF_VCP_FullDuplex.bin) | **RadioMaster Pocket** | Bench Tested (OK) | 512KB Flash optimized |
 | [`EdgeTX_v2.10_Boxer_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_Boxer_CRSF_VCP_FullDuplex.bin) | **RadioMaster Boxer** | ⚠️ Experimental (Untested) | Full Flash build |
 | [`EdgeTX_v2.10_TX16S_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_TX16S_CRSF_VCP_FullDuplex.bin) | **RadioMaster TX16S / TX16S MKII** | ⚠️ Experimental (Untested) | Color LCD target |
@@ -38,7 +38,7 @@ This custom EdgeTX firmware turns your RadioMaster transmitter into a **bidirect
 | [`EdgeTX_v2.10_TX12_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_TX12_CRSF_VCP_FullDuplex.bin) | **RadioMaster TX12 (V1)** | ⚠️ Experimental (Untested) | 512KB Flash optimized |
 | [`EdgeTX_v2.10_Zorro_CRSF_VCP_FullDuplex.bin`](./EdgeTX_v2.10_Zorro_CRSF_VCP_FullDuplex.bin) | **RadioMaster Zorro** | ⚠️ Experimental (Untested) | 512KB Flash optimized |
 
-**MT12 binary integrity:** 541,408 bytes; SHA-256 `7965ed897f933155779f7b0c7102239868076e05ca0e65b5e51da39e4c0f4964`. A user reported that the radio stopped responding to Power after flashing this exact binary using **Write Firmware**. This report does not prove the binary caused the symptom, but the build is no longer considered verified. Do not use it until the radio is recovered and the binary is independently bench-tested on the same MT12 hardware revision.
+**MT12 binary integrity:** 541,408 bytes; SHA-256 `7965ed897f933155779f7b0c7102239868076e05ca0e65b5e51da39e4c0f4964`. The earlier report that the radio did not respond to Power after flashing this exact binary was traced to user error. The same binary has since been validated on an MT12 and confirmed to power on and operate correctly. The earlier no-power warning has been withdrawn.
 
 ### Additional Tools
 - [`crsf_vcp_duplex_test.py`](./crsf_vcp_duplex_test.py) — Standalone Python verification script for bidirectional control (100 Hz) + live telemetry decoding.
